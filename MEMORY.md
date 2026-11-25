@@ -102,6 +102,7 @@
 | `admonitor-arch.md` | ADM计算链路 |
 | `adm-data-pull-sop.md` | 拉数SOP |
 | `adm-fields-reference.md` | 字段定义参考（摘要，⚠️高度保密） |
+| `adm-ivt-rules.md` | ADM/TVM IVT规则体系清单（GIVT 4条/SIVT标准版5条/高阶版/H2/OTT独有），adm_bot输出 |
 | `adm-fields-reference.txt` | 字段定义原始全文（从PDF提取，29KB，.md 的源文件） |
 | `multi-dim-api-docs.md` | 多维API文档 |
 | `did-landscape.md` | 设备ID生态全景 |
