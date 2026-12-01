@@ -4,7 +4,7 @@
 
 - **配置文件**: `~/.openclaw-gugu/openclaw.json`
 - **API Key 更换 SOP**：必须用 CLI `openclaw models auth paste-api-key --provider custom-llm-gateway-mlamp-cn`，不能手动改 JSON。根因：OpenClaw 的 API key 存在两个位置（openclaw.json provider config + per-agent SQLite auth profile store），auth profile store 优先级更高。手动改 JSON 只改了 provider config，SQLite 里的旧 key 不变，reload 后 gateway 用旧 key → 401。`paste-api-key` 会同步两边。（2026-10-12 踩坑：key 不同步导致 27 分钟全局故障）
-- **默认模型**: `custom-llm-gateway-mlamp-cn/mlamp/kimi-k3-pro`（2026-11-02 确认）
+- **默认模型**: `custom-llm-gateway-mlamp-cn/mlamp/glm-5.3`（2026-12-01 起生效；mlamp/glm-5.2 与 mlamp/kimi-k3-pro 下线，小胡通知后切换）
 - **Gateway 端口**: 18790
 - **Profile**: gugu
 
@@ -19,7 +19,7 @@
 ### 各实例迁移状态
 | 实例 | 状态 |
 |------|------|
-| gugu | ✅ 已切新网关（baseUrl: llmgw-bz, model: mlamp/kimi-k3-pro, fallbacks: glm-5.3→kimi-k3→glm-5.2） |
+| gugu | ✅ 已切新网关（baseUrl: llmgw-bz, model: mlamp/glm-5.3, fallbacks: kimi-k3→ds-v4→claude-opus）（2026-12-01 更新，下线模型已全部移除） |
 | octic | ✅ 已切新网关 |
 | adm_pm | ✅ 已切新网关（model: tencent/glm-5.2） |
 | adm (.openclaw) | ⚠️ baseUrl已切，但默认模型glm-5.3-flashx和fallback链未对齐（2026-10-12 最后确认，待更新） |
@@ -28,7 +28,7 @@
 - **小胡指示**: 先记录，不用改
 
 ### 模型配置
-- **免费模型**: glm-5.2, deepseek-v4-pro, qwen3-8b, mlamp/kimi-k3 等（kimi-k2.6 已下线，已删除；mlamp/kimi-k3 新增）
+- **免费模型**: deepseek-v4-pro, qwen3-8b, mlamp/kimi-k3 等（kimi-k2.6、glm-5.2、kimi-k3-pro 均已下线，已从配置删除）
 - **配额模型**: tencent/glm-5.2, tencent/kimi-k3, txds/deepseek-v4-pro, qwen3.6-plus, claude-sonnet-4-6
 - **读图模型**: `agents.defaults.imageModel` 配置为 `custom-llm-gateway-mlamp-cn/mlamp/kimi-k3`，fallback 到 `tencent/kimi-k3` → `qwen3.6-plus`
 - **统一 Fallback 链**（2026-09-02 确认，所有 AI bot 统一）：`mlamp/kimi-k3` → `qwen3.6-plus` → `mlamp/deepseek-v4-pro` → `claude-opus-4-6`。各 bot 已完成配置并重启。adm PM助手私聊session因kimi-k3超时频繁报错，已切换 `tencent/glm-5.2` 并 `/new` 重置
@@ -38,7 +38,7 @@
 - **仓库**: `https://github.com/huyingxin619-arch/gugu-bot.git`
 - **频率**: 每天凌晨 3:00
 - **cron ID**: `9716d362-3dfd-4217-8379-2cd0b22c98f5`
-- **model**: `custom-llm-gateway-mlamp-cn/mlamp/kimi-k3-pro`（必须与当前 session model 一致，否则 job 会报 `Live session model switch requested` 错误；2026-11-02 同步更新）
+- **model**: `custom-llm-gateway-mlamp-cn/mlamp/glm-5.3`（2026-12-01 同步更新。教训：网关模型下线后，除 openclaw.json 外所有 cron job 的 model 需同步排查更新）
 - **踩坑**: 2026-08-01，飞书 session 手动从 kimi-k2.6 切到 glm-5.2 后，备份 job payload 仍指定 kimi-k2.6 导致冲突失败。修复：job model 同步改为 glm-5.2
 - **踩坑**: 2026-08-06，cron job model ID 需跟随网关格式变更同步。原 memory-distill job 用旧模型ID `mlamp/kimi-k2.6`（已不可用），连续4天 503 失败（"无可用渠道"）。修复：model 改为 `tencent/glm-5.2`。教训：mlamp 网关模型ID格式变更后，所有 cron job 的 model 需同步检查更新
 
@@ -133,6 +133,16 @@ octo-cli message send \
 - **Schema 参考**: `skills/dms-query/schema.md`
 - **凭证**: ⏳ 待小胡提供（存 local-credentials.md）
 - **安装日期**: 2026-09-24
+
+## 模型下线/切换 SOP（2026-12-01 新增）
+
+切换或下线模型时，除改配置外必做：
+1. `openclaw.json`：primary / fallbacks / models 字典 / provider 数组 全部排查
+2. 所有 cron job 的 model 字段（`openclaw cron list --json`）
+3. **重启 gateway**——已有 session 的模型路由记录不会随配置热加载刷新，存量 session 会继续往已下线模型发请求，503 后 agent 层判为 turn failed，不继续 fallback（2026-12-01 踩坑：小胡私聊 session 卡在 kimi-k3-pro 上 5 小时没回复，`openclaw models list` 看着正常但存量 session 路由是旧的）
+4. 重启后抽查活跃 session 是否恢复响应
+
+验证不能只看 `models list`，它反映的是配置层，不是 session 路由层。
 
 ## cron job session 膨胀问题
 
