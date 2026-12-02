@@ -141,6 +141,7 @@ octo-cli message send \
 2. 所有 cron job 的 model 字段（`openclaw cron list --json`）
 3. **重启 gateway**——已有 session 的模型路由记录不会随配置热加载刷新，存量 session 会继续往已下线模型发请求，503 后 agent 层判为 turn failed，不继续 fallback（2026-12-01 踩坑：小胡私聊 session 卡在 kimi-k3-pro 上 5 小时没回复，`openclaw models list` 看着正常但存量 session 路由是旧的）
 4. 重启后抽查活跃 session 是否恢复响应
+5. **复查所有 cron job 的 timeoutSeconds**——旧模型时代设的短超时（如 kimi-k3-pro 时代 60s）对新模型可能不够。切模型后用 `openclaw cron list --json` 逐个检查 payload.timeoutSeconds，低于 120s 的 agentTurn job 按新模型实际响应速度放宽（2026-12-02 踩坑：「每日工作记录同步提醒」60s 超时在新模型下连续 4 次 model-call-started 超时，放宽到 300s 后恢复）
 
 验证不能只看 `models list`，它反映的是配置层，不是 session 路由层。
 
