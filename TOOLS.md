@@ -151,6 +151,17 @@ octo-cli message send \
 - **修复**：sessionTarget 从飞书私聊 session 改成 `isolated`，每次跑都是全新 session
 - **教训**：报告/汇报类 cron job 应使用 `isolated` sessionTarget，避免历史 context 膨胀导致 agent 无法生成回复
 
+## kimi-k3 403 拖垮全链（2026-12-03）
+
+- **现象**：早上 10:17-10:37 小胡 Octo 私聊 + 🦞开会群连续报错（"Agent couldn't generate a response" / incomplete turn），10:34 达到峰值：4 个模型全灭 chain_exhausted
+- **根因**：fallback 链里的 `mlamp/kimi-k3` 对当前 API 令牌（尾号 ZCx66j）返回 403「该令牌无权访问模型」。**一次 403 触发的是 provider 级 auth 失败标记，不是 model 级**——同 provider 的 glm-5.3 / deepseek-v4-pro / claude-opus 全部被 skip，整条链（4个模型全在 mlamp 一个 provider 下）瞬间全灭。12-01 切换时 kimi-k3 还能用，之后网关侧令牌权限被收窄（推测，与 10/1 起预算按需分发背景吻合，未确认）
+- **恢复**：11:26 fallback 链被改为 `glm-5.3-flash → qwen3.8-flash-next → deepseek-v4.1-flash` 并重启 gateway，17:24 后日志无 ERROR
+- **教训**：
+  1. fallback 链尽量跨 provider 分布；同一 provider 内一个模型 403 会连坐全部
+  2. 遇到「该令牌无权访问模型」先打 `GET /v1/models`（带 Bearer）快速拿令牌实际可用模型清单，再对症改配置
+  3. 排查报错看 `~/.openclaw-gugu/tmp/openclaw-501/openclaw-YYYY-MM-DD.log`（ERROR 级 + model_fallback_decision 事件），比猜快得多
+- **残留**：`agents.defaults.imageModel.primary` 仍是 mlamp/kimi-k3（403），读图会挂；models dict 里 mlamp/kimi-k3 条目未清
+
 ---
 
 _新增工具配置写在这里，不写进 AGENTS.md 或 MEMORY.md。_
