@@ -30,8 +30,8 @@
 ### 模型配置
 - **免费模型**: deepseek-v4-pro, qwen3-8b, mlamp/kimi-k3 等（kimi-k2.6、glm-5.2、kimi-k3-pro 均已下线，已从配置删除）
 - **配额模型**: tencent/glm-5.2, tencent/kimi-k3, txds/deepseek-v4-pro, qwen3.6-plus, claude-sonnet-4-6
-- **读图模型**: `agents.defaults.imageModel` 配置为 `custom-llm-gateway-mlamp-cn/mlamp/kimi-k3`，fallback 到 `tencent/kimi-k3` → `qwen3.6-plus`
-- **统一 Fallback 链**（2026-09-02 确认，所有 AI bot 统一）：`mlamp/kimi-k3` → `qwen3.6-plus` → `mlamp/deepseek-v4-pro` → `claude-opus-4-6`。各 bot 已完成配置并重启。adm PM助手私聊session因kimi-k3超时频繁报错，已切换 `tencent/glm-5.2` 并 `/new` 重置
+- **读图模型**: `agents.defaults.imageModel` 配置为 `custom-llm-gateway-mlamp-cn/tencent/kimi-k3`，fallback 到 `mlamp/qwen3.8-flash-next` → `qwen3.6-plus`（2026-12-04 起生效，mlamp/kimi-k3 403 后切换）
+- **统一 Fallback 链**（2026-09-02 确认，所有 AI bot 统一）：`mlamp/kimi-k3` → `qwen3.6-plus` → `mlamp/deepseek-v4-pro` → `claude-opus-4-6`。各 bot 已完成配置并重启。adm PM助手私聊session因kimi-k3超时频繁报错，已切换 `tencent/glm-5.2` 并 `/new` 重置。⚠️ **此链已过时**：mlamp/kimi-k3 对当前令牌 403（2026-12-03），gugu 当前主链为 glm-5.3 → glm-5.3-flash → qwen3.8-flash-next → deepseek-v4.1-flash，见下方「kimi-k3 403」条目
 
 ## 备份
 
@@ -150,6 +150,7 @@ octo-cli message send \
 - **踩坑**：2026-11-18，每日11点项目进展汇报 cron job 报 "Agent couldn't generate a response"。根因：job 挂在飞书私聊 session 上，历史 context 累积膨胀（312K input tokens），glm-5.2 不可用 fallback 到 glm-5.3 跑了 21 分钟仍无法解析出有效回复。error 是 agent 层面的不是 API 错误，所以不继续 fallback
 - **修复**：sessionTarget 从飞书私聊 session 改成 `isolated`，每次跑都是全新 session
 - **教训**：报告/汇报类 cron job 应使用 `isolated` sessionTarget，避免历史 context 膨胀导致 agent 无法生成回复
+- **同款风险存量（2026-12-04 发现）**：「每日18:45日报提醒」job 同样挂在小胡 octo 私聊 session（非 isolated）。12/4 连续 3 次重试均 300s 超时（glm-5.3-flash format 错误 → fallback qwen3.8-flash-next 挂起）。处置：下周一 12/7 若再失败，建议 sessionTarget 改 `isolated`（同 11/18 修复方案），需告知小胡
 
 ## kimi-k3 403 拖垮全链（2026-12-03）
 
@@ -160,7 +161,7 @@ octo-cli message send \
   1. fallback 链尽量跨 provider 分布；同一 provider 内一个模型 403 会连坐全部
   2. 遇到「该令牌无权访问模型」先打 `GET /v1/models`（带 Bearer）快速拿令牌实际可用模型清单，再对症改配置
   3. 排查报错看 `~/.openclaw-gugu/tmp/openclaw-501/openclaw-YYYY-MM-DD.log`（ERROR 级 + model_fallback_decision 事件），比猜快得多
-- **残留**：`agents.defaults.imageModel.primary` 仍是 mlamp/kimi-k3（403），读图会挂；models dict 里 mlamp/kimi-k3 条目未清
+- **残留清零（2026-12-05 验证）**：imageModel.primary 已改为 tencent/kimi-k3（fallbacks: qwen3.8-flash-next/qwen3.6-plus），models dict 中 mlamp/kimi-k3 条目已清除。落地过程曲折：12/4 18:45 cron agent 超时前尝试修 openclaw.json（apply_patch 被 sandbox 拦截），但 19:10 网关检测到配置变更生效，落地路径未明（可能是 agent 其他途径或小胡手动改）
 
 ---
 
