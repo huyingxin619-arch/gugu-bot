@@ -157,6 +157,13 @@ octo-cli message send \
 - **教训**：报告/汇报类 cron job 应使用 `isolated` sessionTarget，避免历史 context 膨胀导致 agent 无法生成回复
 - **同款风险存量（2026-12-04 发现）**：「每日18:45日报提醒」job 同样挂在小胡 octo 私聊 session（非 isolated）。12/4 连续 3 次重试均 300s 超时（glm-5.3-flash format 错误 → fallback qwen3.8-flash-next 挂起）。处置：下周一 12/7 若再失败，建议 sessionTarget 改 `isolated`（同 11/18 修复方案），需告知小胡
 
+## cron run 沙箱限制（2026-12-06）
+
+- **平台行为**：restricted cron run 内 cron 工具只开放当前 job（status/list 仅自身、get/runs 仅当前 job），查其他 job 会被拒："Cron tool is restricted to the current cron job"
+- **踩坑**：2026-12-06 core-evolution 周度诊断 cron 失败——诊断中 agent 调 cron 查其他 job（backup/11:00/16:00）连续被拒 6 次，turn 以 stopReason=length 截断，报 "Agent couldn't generate a response"
+- **规则**：设计 cron job prompt 时，避免让 agent 查询/管理其他 cron job；需要跨 job 信息的，直接写进 prompt
+- **处置**：该 job 9/27 同款失败过一次后自愈，观望到 12/13；再失败则给 prompt 加"不要查其他 cron job"约束（需小胡确认）
+
 ## kimi-k3 403 拖垮全链（2026-12-03）
 
 - **现象**：早上 10:17-10:37 小胡 Octo 私聊 + 🦞开会群连续报错（"Agent couldn't generate a response" / incomplete turn），10:34 达到峰值：4 个模型全灭 chain_exhausted
