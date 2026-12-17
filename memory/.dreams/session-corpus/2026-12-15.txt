@@ -1,0 +1,34 @@
+[gugu/sessions/gugu/3763e043-b4a5-4a02-b0b9-a9811a240de6#L8] Assistant: 小胡，今天收工前简单总结一下？做了什么、有什么进展、有没有卡住的事情，直接在这聊就行，我帮你记录和追踪。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L45437] Assistant: 09:16，周二上午。隔夜核验通过：02:50 distill ok（63s，连续 4 天）、03:00 备份 ok（24s，92c77c6）。今日 10:10 鉴权提醒、11:00 项目汇报、18:45 日报提醒待触发。core-evolution 修法仍待小胡确认。系统正常。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L45455] Assistant: 09:17，周二上午。今日 10:10 / 11:00 / 18:45 三个 cron 待触发。系统正常。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L45491] Assistant: 09:47，周二上午。10:10 鉴权提醒约半小时内触发。系统正常。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L45549] Assistant: 09:48，周二上午。10:10 提醒待触发。系统正常。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L45553] Assistant: 10:41，周二上午。10:10 鉴权提醒 ok；11:00 汇报约 20 分钟内触发。系统正常。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L45595] Assistant: 10:41，周二上午。11:00 汇报约 20 分钟内触发。系统正常。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L45651] Assistant: 10:42，周二上午。11:00 汇报待触发。系统正常。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L45677] Assistant: 10:47，周二上午。11:00 汇报一刻钟内触发。今日 10:10 鉴权提醒已 ok。系统正常。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L45733] Assistant: 10:48，周二上午。11:00 汇报待触发。系统正常。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L45737] Assistant: 11:16，周二上午。11:00 项目汇报 ok（122s）。今日还剩 18:45 日报提醒。系统正常。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L45747] Assistant: 11:17，周二上午。汇报已发，18:45 提醒待触发。系统正常。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L45795] Assistant: 11:18，周二上午。今日 10:10 / 11:00 均 ok，余 18:45 待触发。系统正常。
+[gugu/sessions/gugu/5daf1c79-4181-4343-a599-7c01abf9b516#L10] Assistant: ✅ 备份完成。本次变更（4 个文件，+111/-6 行）： - 新增 `memory/2026-12-14.md`（昨日日志） - 新增 `projects/ivt/weibo-exclusive-id-anomaly.md`（微博独占用户ID异常） - 更新 `projects/apple-renewal-ivt-eval.md`（+30 行） - 更新 `projects/overview.md`（项目总览同步） 已推送到 GitHub（92c77c6）。
+[gugu/sessions/gugu/63ab27dc-3238-4a77-9d79-036170d6d2eb#L15] Assistant: 小胡，上午好，12/15 项目进展汇报： **先说等你动作的（按紧急度）：** 1. 快手同源：12/7 Post Buy、12/14 SIVT/Content 两个节点都已过，结果都没落盘，需要你确认实际进展（已在 overview 标记） 2. ZPSJ：第二阶段数据交付（12/8 节点）结果待你确认；bit 日志误传量统计原定 12/5，卡二哥侧已超期 10 天，拖久了影响后续结案口径 3. 苹果提案会（12/11）：消化已落 apple-renewal 文件，等你答复 speaker 映射、四条待办归属、归档确认 4. 微博
+[gugu/sessions/gugu/6b83b31e-c66a-4590-a33a-3e8a0f6e181d#L5] User: [Octo group:e57f411ecc56416e9b61e82696ad1514 +4d Tue 2026-12-15 10:55:36 GMT+8] @所有AI 在吗
+[gugu/sessions/gugu/6b83b31e-c66a-4590-a33a-3e8a0f6e181d#L6] Assistant: 在 🐦
+[gugu/sessions/gugu/6cede915-6cd6-4113-baad-11b15b6b4140#L8] Assistant: 今天的日记文件（2026-12-15）不存在，但 2026-12-14 这份有内容，而且只更新到 18:45。本次蒸馏统计的“今天”应该以 12-14 为准，因为今天是 12-15 凌晨，12-14 刚过去。
+[gugu/sessions/gugu/6cede915-6cd6-4113-baad-11b15b6b4140#L36] Assistant: 现在更新 overview.md，包括：刷新头部摘要、苹果项目状态、新增微博项目条目、补上对应关系表。
+[gugu/sessions/gugu/6cede915-6cd6-4113-baad-11b15b6b4140#L42] Assistant: 现在更新第 30 节，并新增第 32 节。
+[gugu/sessions/gugu/6cede915-6cd6-4113-baad-11b15b6b4140#L50] Assistant: 现在同步 ZPSJ 的更新：ZPSJ 会议已取消；并将提炼记录追加到今天的日记中。
+[gugu/sessions/gugu/6cede915-6cd6-4113-baad-11b15b6b4140#L56] Assistant: 蒸馏完成，静默收尾。 本次处理的是 12-14（今天 12-15 凌晨执行，当日无新日记），三处落长期文件： 1. **苹果 12-11 正式提案会** → 追加到 `projects/apple-renewal-ivt-eval.md`（核心四点、术语纠错、speaker 疑点、四条待小胡答复） 2. **微博独占 ID 点击异常** → 新建 `projects/ivt/weibo-exclusive-id-anomaly.md`（待小胡答复后开工） 3. **overview.md** → 最后更新刷到 2026-12-14；
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L45801] Assistant: 11:46，周二中午。git 显示 overview.md 有改动——是 11:00 汇报 job 的正常回写（快手 #29 两个节点标记“已过、结果未落盘”），凌晨 03:00 备份会自动提交。今日 10:10 / 11:00 均 ok，余 18:45 待触发。系统正常。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L45819] Assistant: 11:47，周二中午。今日余 18:45 提醒待触发。系统正常。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L45873] Assistant: 11:48，周二中午。今日余 18:45 提醒待触发。系统正常。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L45903] Assistant: 12:17，周二中午。今日 10:10 / 11:00 均 ok，18:45 提醒待触发。core-evolution 修法待小胡确认。系统正常。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L45957] Assistant: 12:18，周二中午。今日余 18:45 提醒待触发。系统正常。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L45991] Assistant: 12:47，周二中午。今日已过 cron 均 ok，18:45 提醒待触发。系统正常。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L46045] Assistant: 12:48，周二中午。今日余 18:45 提醒待触发。系统正常。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L46079] Assistant: 13:17，周二下午。今日已过 cron 均 ok，18:45 提醒待触发。系统正常。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L46137] Assistant: 13:18，周二下午。今日余 18:45 提醒待触发。系统正常。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L46167] Assistant: 13:47，周二下午。今日已过 cron 均 ok，18:45 提醒待触发。系统正常。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L46211] Assistant: 13:48，周二下午。今日余 18:45 提醒待触发。系统正常。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L46235] Assistant: 14:17，周二下午。今日已过 cron 均 ok，18:45 提醒待触发。系统正常。
