@@ -175,6 +175,32 @@ octo-cli message send \
   3. 排查报错看 `~/.openclaw-gugu/tmp/openclaw-501/openclaw-YYYY-MM-DD.log`（ERROR 级 + model_fallback_decision 事件），比猜快得多
 - **残留清零（2026-12-05 验证）**：imageModel.primary 已改为 tencent/kimi-k3（fallbacks: qwen3.8-flash-next/qwen3.6-plus），models dict 中 mlamp/kimi-k3 条目已清除。落地过程曲折：12/4 18:45 cron agent 超时前尝试修 openclaw.json（apply_patch 被 sandbox 拦截），但 19:10 网关检测到配置变更生效，落地路径未明（可能是 agent 其他途径或小胡手动改）
 
+## OpenClaw 核心升级 → octo 插件兼容断裂（2026-12-22）
+
+升级到 **2026.12.14 核心** 后 octo 插件 v1.3.0 双层断裂，症状：
+1. **inbound 只缓存不响应**（群/DM @古古 无反应）——核心把 runtime API `config.loadConfig()` 改成 `config.current()`，插件 inbound.js 4 处调用抛 TypeError
+2. **dispatch 被拒** `SessionBindingError: Session binding owner changed` —— 核心要求声明了 `conversationBindings.createManager` 的 channel 必须有已注册的 `SessionBindingAdapter`，旧插件懒注册 → 注册表为空
+
+- **正确修法：整包升级插件**（1.3.0 → **1.5.3**，1.5.2 CHANGELOG #257/#258 已修 adapter 启动即注册 + 改用 config.current()），不要缝 shim。日志可见 `registered SessionBindingAdapter (placements=current,child)` 即正常
+- **验证点**：日志出现 `[MENTION]` 或非缓存处理；小胡实测发一条有回复才算闭环
+- **踩坑**：插件备份目录不要放 `extensions/` 内（会触发 duplicate plugin id 警告），放 `~/.openclaw-gugu/plugin-backups/`
+- **重启前**确认无活跃 turn；`plugins.reload` 遇 retained work 会排队失败，需 kickstart/重启 gateway 才生效
+- **另存问题**：memory sync failed（embedding provider local 不可用，llama.cpp 需重配）与 octo 无关，独立待修
+
+## OpenClaw gateway 自启 / 崩溃循环（2026-12-22 排查结论）
+
+- **LaunchAgent（gui/501）需要登录会话**：Mac 重启后无人登录不会启动；`autoLoginUser` 未设置 → 开机后要等小胡登录（12/18 11:54 重启 → 14:18 登录才尝试启动）
+- **升级后首次重启可能触发 state-schema 迁移拒绝**：报 `Existing client credentials belong to a previous shared database; run openclaw doctor --fix` + `no such table: diagnostic_events` → 进 crash loop（约 21.5s 一轮 + ThrottleInterval 10s）
+- **核心有 crash-loop breaker**：连续崩溃后会 seal → 把原库备份为 `state/openclaw.sqlite.crashloop-backup-<date>` 并建 4KB 空库 → 需要手动把原库放回才能启动（小胡 12/22 15:41 恢复原 66MB 库后正常）
+- **规避**：升级当晚跑一次 `openclaw doctor --fix`；多实例核心版本对齐（本机并存 nvm 2026.12.14 / homebrew 2026.7.1-2 / npx 2026.5.7）
+- **待小胡定夺的 4 条建议**：自动登录或 LaunchDaemon 化、升级当晚 doctor、多实例版本对齐、breaker 触发后外部通知
+
+## macOS 排查命令踩坑（2026-12-22）
+
+- **没有 `timeout` 命令**：`timeout 30 grep ...` 全部 exit 127 静默失败 → 误判「搜不到 crashloop」的假阴性。要么直接搜，要么用 `perl -e 'alarm ...'`
+- **`log show --start/--end` 对较旧数据会被忽略并返回最新日志**：要用 `--last Nd` 限制后再自己过滤日期
+- 应用层日志可能被运行中的 gateway 清理（12/21 的 15MB 日志排查期间被删）→ 关键内容先提取保存
+
 ---
 
 _新增工具配置写在这里，不写进 AGENTS.md 或 MEMORY.md。_
