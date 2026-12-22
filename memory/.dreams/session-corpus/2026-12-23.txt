@@ -1,0 +1,1 @@
+[gugu/sessions/gugu/9b1c62fe-58a4-4800-8445-22321871bd7f#L87] Assistant: 接下来我会把本次提炼的两条工具经验写入 TOOLS.md 末尾，分别是核心升级后 octo 插件兼容问题和 macOS 排查命令踩坑。
