@@ -195,6 +195,13 @@ octo-cli message send \
 - **规避**：升级当晚跑一次 `openclaw doctor --fix`；多实例核心版本对齐（本机并存 nvm 2026.12.14 / homebrew 2026.7.1-2 / npx 2026.5.7）
 - **待小胡定夺的 4 条建议**：自动登录或 LaunchDaemon 化、升级当晚 doctor、多实例版本对齐、breaker 触发后外部通知
 
+## octo session「pendingInputs 有数无项」（2026-12-23 观察）
+
+- 现象：DM session（octo:direct）`pendingInputs total:3` 但 `items: []`
+- 结论：这是 crash 窗口（12/18–12/21 gateway 停机）残留的计数，数组为空说明**没有真实排队输入**，不需要补处理，也不要当成消息积压去追
+- 判断口径：**看 items 长度，不看 total 数字**；items 为空即视为无待处理
+- （同类残留计数问题，如复现先看 items 再动手）
+
 ## macOS 排查命令踩坑（2026-12-22）
 
 - **没有 `timeout` 命令**：`timeout 30 grep ...` 全部 exit 127 静默失败 → 误判「搜不到 crashloop」的假阴性。要么直接搜，要么用 `perl -e 'alarm ...'`
