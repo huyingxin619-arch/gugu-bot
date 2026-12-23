@@ -104,3 +104,51 @@
 [gugu/sessions/gugu/e9eabde6-d15e-4829-8698-4a15858bccbe#L465] Assistant: adm 重启后没有新报错。接下来确认插件确实加载成功、octo 通道已经连接上。
 [gugu/sessions/gugu/e9eabde6-d15e-4829-8698-4a15858bccbe#L477] Assistant: adm gateway 正在启动过程中，已到 plugins.runtime-post-bind 阶段，但启动慢，已耗时 89 秒。等它启动完成。
 [gugu/sessions/gugu/e9eabde6-d15e-4829-8698-4a15858bccbe#L480] Assistant: adm 的插件已注册成功。现在测试一下 dm 能否真正收到回复。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L51057] Assistant: 4KB 数据库找到了（state/empty-db.uCzoUT，创建于 12/21 18:05）。还差 crashloop-backup 的位置和机制归属。查 gateway-restart.log 尾部（12 月记录）和全盘搜索 crashloop。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L51060] Assistant: crashloop-backup 文件找到了，在 `/Users/adm/gugu-recovery-20261222-153118/`（小胡 12/22 15:31 建的恢复目录）。但核心 dist 里没有 crashloop 字符串——需要确认这个机制是谁的。深挖一下。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L51063] Assistant: crashloop-backup 文件确认在 `/Users/adm/gugu-recovery-20261222-153118/`（小胡 12/22 15:31 的恢复快照，里面保留了 12/21 18:04 被 rename 的原 DB）。nvm 版核心没有 crashloop 字符串——但系统里有 4 个 openclaw 安装。查 plist 用的是哪个、哪个版本带 crashloop 机制、以及 12/21 crash loop 单轮迭代的完整形态。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L51081] Assistant: 三个安装的核心都没有 crashloop 字符串。但 state/ 里有 `empty-db.uCzoUT`（12/21 18:05，4KB）——这是核心的机制痕迹。搜核心里的 empty-db / seal / 崩溃恢复逻辑，确认 crashloop-backup rename 是谁做的。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L51087] Assistant: 三个核心安装都搜不到 crashloop 字符串——1.5.3 的 rename 不是 2026.12.14 核心做的。关键证据源：plist 的 StandardOutPath（`~/Library/Logs/openclaw/gateway-gugu.log`，launchd 层重启记录）和 tmp/agent-cli 的另一个 CLI。逐个查。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L51090] Assistant: launchd 层日志（73MB，35万行）是完整证据链。查 12/18 11:54 重启前后的边界：重启后服务到底有没有起来。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L51093] Assistant: 日志出现矛盾：12/18 11:54 重启后 launchd 层日志零输出，但 12/21 00:00:04 起应用层却有 crash loop 日志。查两份日志的边界细节。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L51096] Assistant: 时间线基本齐了，还剩小胡点名的关键问题：**12/21 18:04 谁把 66MB 数据库 rename 成 crashloop-backup**。三个安装的核心都没有 crashloop 字符串，但系统里还有个 `~/.openclaw-gugu/tmp/agent-cli/openclaw`（agent 自下载的 CLI），而且 12/21 18:01 日志显示有「agent database maintenance lease」在跑——查这个。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L51102] Assistant: 12/21 的日志里没有直接出现 rename 记录。三个排查方向：shell 历史（人工操作证据）、doctor 的 fix 代码路径（机制证据）、CLI shim 指向。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L51105] Assistant: zsh history 里有大量 `openclaw doctor --fix` 和 `sqlite-maintenance` 相关命令，但时间戳没落在 12/21 18 点窗口。找出这些 doctor 命令实际执行的时间。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L51114] Assistant: 关键物证：crashloop-backup 的 birth=mtime=12/21 18:04:47（说明是复制而非原地 rename），4KB 空 DB 创建于 18:05:20。还差执行者身份。先查 launchd 层日志里无时间戳的 crash 行分布和 env-wrapper 校验失败痕迹，再全量搜核心的 crashloop 机制。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L51117] Assistant: crash loop 期间 launchd stdout 有 90629 行无时间戳 migration 输出（265986–356613），然后 12/22 15:40:54 恢复正常日志。env-wrapper mtime 12/22 15:40（小胡重装）。最后一个关键问题：crashloop 机制的归属。三个安装都搜不到——查 doctor 命令在核心里的实现，确认是否是 openclaw 自身机制。
+[gugu/sessions/gugu/e9eabde6-d15e-4829-8698-4a15858bccbe#L483] Assistant: adm 已恢复：插件 1.5.3 已加载，SessionBindingAdapter 已注册，octo 正在轮询，且没有新的报错。接下来进行只读排查，先查看 gugu 的 plist 和 launchd 状态。
+[gugu/sessions/gugu/e9eabde6-d15e-4829-8698-4a15858bccbe#L489] Assistant: plist 是今天 15:21 被修改的，因此它重启前的状态与现在不同。接下来我要查 12-18 重启当天的证据。
+[gugu/sessions/gugu/e9eabde6-d15e-4829-8698-4a15858bccbe#L504] Assistant: gugu 日志在 12-18 11:46 后中断，直到 12-22 15:40 才重新出现记录，这与“重启后未自启”一致。接下来我要查 12-21 18:04 数据库被移走的证据。
+[gugu/sessions/gugu/e9eabde6-d15e-4829-8698-4a15858bccbe#L531] Assistant: 已经找到关键证据：`crashloop-backup-20261221` 的 mtime 是 **12-21 18:04:47**，也就是小胡提到的 18:04。接下来查这个备份机制是谁触发的。
+[gugu/sessions/gugu/e9eabde6-d15e-4829-8698-4a15858bccbe#L534] Assistant: 12-21 的日志文件确实存在，大小为 15MB。接下来查看 18:04 前后发生了什么。
+[gugu/sessions/gugu/e9eabde6-d15e-4829-8698-4a15858bccbe#L537] Assistant: 关键线索已经出现：12-21 17:50 到 18:08 之间，有大量进程反复重启，报错内容是 Existing client credentials belong to a previous shared database，并且有 sqlite-maintenance 进程在跑。接下来查是什么程序在 12-21 下午反复拉起 gugu。
+[gugu/sessions/gugu/e9eabde6-d15e-4829-8698-4a15858bccbe#L543] Assistant: 12-21 的日志里有 2623 个不同 pid，这说明 gugu 当天在反复重启，也就是 crash loop。接下来查是什么程序在反复拉起它。
+[gugu/sessions/gugu/e9eabde6-d15e-4829-8698-4a15858bccbe#L576] Assistant: 12782 个 dist 文件里都没有“crashloop”字样，所以这个目录命名不是 OpenClaw 现版代码里的字面量。接下来查这个文件是什么时候、被谁创建的。
+[gugu/sessions/gugu/e9eabde6-d15e-4829-8698-4a15858bccbe#L600] Assistant: zsh 历史里找出了关键操作序列：12-21 一串 `openclaw doctor --fix`。接下来看具体从什么时候开始，以及有没有落在 18:04 附近的命令。
+[gugu/sessions/gugu/e9eabde6-d15e-4829-8698-4a15858bccbe#L603] Assistant: gugu 在 12-21 下午 17:50-18:08 出现了大量重复拉起（2623 个 pid）。接下来查是什么程序在拉起它。
+[gugu/sessions/gugu/e9eabde6-d15e-4829-8698-4a15858bccbe#L618] Assistant: 这是重要发现：12-21 全天 gugu 日志由约 5300 次 state/upgrade 启动记录组成，说明它在持续 crash loop。接下来查是谁在反复拉起。
+[gugu/sessions/gugu/e9eabde6-d15e-4829-8698-4a15858bccbe#L636] Assistant: 接下来，我会用绝对路径 `/usr/bin/log` 再查一次 launchd 拉起记录，并检查自动登录状态，以回答“无人登录能否自启”的问题。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L51126] Assistant: 三处证据指向新方向：crashloop-backup 是 18:04:47 新建（非 rename）、`empty-db.uCzoUT` 是 12/22 15:40 小胡修复时移出的、client/ 凭证目录 mtime 12/18 14:18（重启后2小时！）。查各实例日志覆盖天数+进程启动时间，判断 12/18–12/20 期间 GUI 会话是否存在。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L51129] Assistant: 重大发现：其余 4 个实例全部在 12/18 14:18:03 同一秒启动（GUI 登录时刻），系统域还有 `ha-watchdog` 守护进程和 OpenClaw Manager.app——查这两者是否是 crashloop-backup 机制的来源。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L51132] Assistant: zsh_history 里的命令模式（`pgrep -fl 'sqlite-maintenance|openclaw.*doctor'`）暗示当时有个 `sqlite-maintenance` 进程在跑——这可能就是 crashloop-backup 的执行者。最后一轮定向搜索：核心里的 maintenance 机制 + 各实例 12/21 18:04 时点的活动。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L51138] Assistant: 排查到最后一个盲点：nvm 目录的 2026.12.14 (2b74bd8) 是否真在 12/17 就装好了（如果 12/17 后有人升级过核心，就是升级触发的 migration 拒绝）。查 package 安装时间。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L51141] Assistant: 时间线核心已确认。最后一轮：crash reports（进程级崩溃证据）、关键文件 mtime、sov 为何幸存（同一核心却没挂）。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L51144] Assistant: launchd 层 stdout 里 9 万行无时间戳的 crash loop 输出我还没搜过 crashloop 关键词——rename 操作的执行者线索应该就在里面。同时补查 npx 缓存、sov/adm 是否也 crash loop 过。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L51150] Assistant: 日志文件消失？刚才还在。查发生了什么。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L51153] Assistant: 12/21 的 15MB 日志在我排查期间消失了（18:15，可能是运行中 gateway 的日志清理）——好在关键内容已提取。最后一轮验证：homebrew 版核心、live DB birth、doctor 的 empty-db 机制。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L51156] Assistant: 时间线主干已确认（12/18 14:18 GUI 登录 → gugu crash loop ~75小时 → 12/21 18:08 停止输出 → 12/22 15:40 小胡修复）。现在集中验证最后几个关键问题：crashloop-backup 的执行者身份。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L51174] Assistant: 时间线基本闭合。最后一轮证据：seal JSON 内容（机制自述）、session-sqlite-migration-runs、hb/npx 核心的 crashloop 复查、自动登录设置。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L51177] Assistant: seal 数据关键：`verifiedAt=1797847423162` = 12/21 18:03:43 CST，正好在 backup 文件 mtime（18:04:47）前 1 分钟——seal 验证→失败→备份，一气呵成。而且**我发现一个重大失误**：macOS 没有 `timeout` 命令，所有 `timeout XX grep` 都以 exit 127 静默失败——之前「核心无 crashloop 机制」的结论全是假阴性！重新搜。
+[gugu/sessions/gugu/5a0973c2-6573-4aae-84af-009438af3bd6#L51183] Assistant: 核心确实有 crash-loop 机制（在 `gateway-boot-lifecycle` 里）——之前全被 timeout 假阴性骗了。读出具体逻辑，确认 rename/backup 是核心自身行为。
+[gugu/sessions/gugu/e9eabde6-d15e-4829-8698-4a15858bccbe#L639] Assistant: 将统一日志查到的关键证据与自动登录状态合并来看：12-21 从 17:50 起，每 25 秒发生一次 service inactive，即 crash loop；自动登录为 OFF。接下来查 12-18 重启时发生了什么。
+[gugu/sessions/gugu/e9eabde6-d15e-4829-8698-4a15858bccbe#L648] Assistant: `log show` 对长窗口太慢。我改成分段用 `--last`、小时间窗和适合处理大窗口的方式，并先确认正在跑的进程状态。
+[gugu/sessions/gugu/e9eabde6-d15e-4829-8698-4a15858bccbe#L651] Assistant: 统一日志证实了 12-21 gugu 确实处于 launchd 拉起的 crash loop（每 25 秒一次）。接下来查 12-18 重启时段，以及这个 crash loop 的起因。
+[gugu/sessions/gugu/e9eabde6-d15e-4829-8698-4a15858bccbe#L657] Assistant: `log show` 仍然很慢。接下来会查看统一日志文件归档情况，并确认 12-18 11:54 重启后 gugu 是否有任何启动记录。
+[gugu/sessions/gugu/e9eabde6-d15e-4829-8698-4a15858bccbe#L663] Assistant: 统一日志（Persist trace）只保留到 12-21 18:09，查不到 12-18。接下来用其他证据回答 12-18 的问题。
+[gugu/sessions/gugu/e9eabde6-d15e-4829-8698-4a15858bccbe#L666] Assistant: 关键发现：12-18 当天 gugu 没有任何日志文件，说明重启后 gugu 进程根本没有运行起来。接下来我会查看 gateway-restart.log 和重启前后的事实。
+[gugu/sessions/gugu/e9eabde6-d15e-4829-8698-4a15858bccbe#L669] Assistant: 最终确认两点：gugu 的 launchd 日志只保留最近几天，查不到 12-21 全天；而 gugu 的终止时间戳与 crash loop 开始时间对得上。接下来确认 plist 的来源（是否由 openclaw CLI 写入）以及 launchd 是否保存了历史失败计数。
+[gugu/sessions/gugu/e9eabde6-d15e-4829-8698-4a15858bccbe#L672] Assistant: 12-21 17:49 起，launchd 每 25 秒触发一次 `service inactive`，说明 crash loop 确实存在。接下来查两个关键点：12-18 的 plist 状态，以及 12-21 的变更是不是因为 OpenClaw 自动改写了 plist。
+[gugu/sessions/gugu/e9eabde6-d15e-4829-8698-4a15858bccbe#L678] Assistant: 发现一条新线索：12-17 18:45 有 `pre-startup-migration` 备份和 quarantine 库，时间正好在 12-18 重启之前。接下来看一下那个时刻发生了什么。
+[gugu/sessions/gugu/e9eabde6-d15e-4829-8698-4a15858bccbe#L681] Assistant: 关键时间线索：12-17 18:45 进行了迁移，随后 12-18 11:54 重启。接下来我会查看 12-17 那次迁移的细节，以及 config 备份与当前配置的差异。
+[gugu/sessions/gugu/e9eabde6-d15e-4829-8698-4a15858bccbe#L684] Assistant: 12-17 的升级迁移是关键前因。接下来查 12-17 升级前后的记录，以及 12-18 重启是否能被 launchd 拉起。
+[gugu/sessions/gugu/e9eabde6-d15e-4829-8698-4a15858bccbe#L687] Assistant: 12-18 11:46:54 是重启前 gugu 日志里的最后一条记录。接下来验证一个关键点：重启后（12-18 11:54 到 12-22 15:21）gugu 是否在 launchd 里处于“loaded 但 disabled”的状态。
