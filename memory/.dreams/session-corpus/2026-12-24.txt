@@ -1,3 +1,13 @@
 [gugu/sessions/gugu/e8c07454-2710-41eb-b5c3-51abcf4c2316#L9] Assistant: 我先读取今天的 memory 文件。
 [gugu/sessions/gugu/e8c07454-2710-41eb-b5c3-51abcf4c2316#L26] Assistant: 接下来把「pendingInputs 仅残留计数」这条排查经验追加到 TOOLS.md 与 memory/2026-12-23.md（12/24 distill 段）。
 [gugu/sessions/gugu/e8c07454-2710-41eb-b5c3-51abcf4c2316#L36] Assistant: 12/24 的 distill 已完成，结论是 12/23 没有业务新信源，项目状态也没有变化。 提炼动作： - 唯一值得写入长期文件的是「octo session pendingInputs 有数无项」这条诊断结论：DM session 的 total 为 3，但 items 为空；这是 12/18–12/21 停机窗口残留的计数，并非消息积压。我已经把这条内容写入 `TOOLS.md`，新增一节。 - 其余内容，包括 cron 链路验证、小胡未回复、待答复清单，都保留在日记里，不重复写入其他文件。 - 我在 `memory/20
+[gugu/sessions/gugu/0087d4ee-9c90-4b43-9769-5a34f3bdefa7#L11] Assistant: 小胡，今天收工前简单总结一下？做了什么、有什么进展、有没有卡住的事情，直接在这聊就行，我帮你记录和追踪。 顺带提一句：ZPSJ 和快手的几个节点还挂着没落盘，12/14-18 的周报草稿也还在等你确认，今天有动静的话一起说，我更新进去。
+[gugu/sessions/gugu/0fa4c209-8b96-44b6-9465-83b6096aa45b#L12] Assistant: 小胡，今天收工前简单总结一下？做了什么、有什么进展、有没有卡住的事情，直接在这聊就行，我帮你记录和追踪。 顺带提一句：ZPSJ 和快手的几个节点还挂着没落盘，12/14-18 的周报草稿也还在等你确认，今天有动静的话一起说，我更新进去。
+[gugu/sessions/gugu/5ad6f2e7-a882-43bd-980d-08cf271b26d9#L9] Assistant: 按流程先读 pending 确认清单和 overview。
+[gugu/sessions/gugu/5ad6f2e7-a882-43bd-980d-08cf271b26d9#L13] Assistant: 继续读 overview 剩余部分和最近两天的 memory。
+[gugu/sessions/gugu/5ad6f2e7-a882-43bd-980d-08cf271b26d9#L18] Assistant: 今日 memory 尚无文件，昨日无业务新信源。继续读 overview 剩余部分，拿到挂起项目和待办清单。
+[gugu/sessions/gugu/5ad6f2e7-a882-43bd-980d-08cf271b26d9#L21] Assistant: 继续读最后一段。
+[gugu/sessions/gugu/5ad6f2e7-a882-43bd-980d-08cf271b26d9#L24] Assistant: overview 已全部读完。核对结论：昨天（12/23）无业务新信源，overview 头部 12/24 distill 条目已涵盖最新状态，项目条目无不一致，无需改项目内容——按惯例只在头部加今天的汇报记录，并创建今日 memory。
+[gugu/sessions/gugu/5ad6f2e7-a882-43bd-980d-08cf271b26d9#L28] Assistant: overview 和今日 memory 已更新。汇报内容如下： —— 日常汇报 · 12/24 周四 11:00 —— 昨天无业务新信源，项目状态无变化（12/16 CAID 后持续无输入）。今天重点说三块： ⏰ 逾期未落盘（周四照例加追） 1. ZPSJ：第二阶段数据交付（12/8）、bit误传量统计（12/5）、首个周报（12/10）、第15工作日结案（约12/21）四个节点均已过，结果都未落盘 2. 快手同源：12/7 Post Buy、12/14 SIVT/Content 双节点也已过，未落盘 📅 三天内截止 3. cor
+[gugu/sessions/gugu/fabe9dc0-4b58-44d0-a912-412373085670#L73] Assistant: ✅ 备份完成。本次变更（7f982f7，74 个文件，+71）： - **DREAMS.md + dreaming 语料**（更新）— OpenClaw dreaming 功能自动产物：梦境日记追加、12/22-12/23 语料更新、新增 12/24 语料 - **.openclaw/tmp/node-compile-cache/**（70 个文件删除）— node 编译缓存自然清理，同步出 git 追踪 无人工内容变更。另：12/23 白天已有独立 commit 先行推送（02:50 distill 的 pendingInputs
+[gugu/sessions/gugu/e9eabde6-d15e-4829-8698-4a15858bccbe#L763] Assistant: overview 和今日 memory 已更新。汇报内容如下： —— 日常汇报 · 12/24 周四 11:00 —— 昨天无业务新信源，项目状态无变化（12/16 CAID 后持续无输入）。今天重点说三块： ⏰ 逾期未落盘（周四照例加追） 1. ZPSJ：第二阶段数据交付（12/8）、bit误传量统计（12/5）、首个周报（12/10）、第15工作日结案（约12/21）四个节点均已过，结果都未落盘 2. 快手同源：12/7 Post Buy、12/14 SIVT/Content 双节点也已过，未落盘 📅 三天内截止 3. cor
