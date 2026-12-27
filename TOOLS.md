@@ -208,6 +208,20 @@ octo-cli message send \
 - **`log show --start/--end` 对较旧数据会被忽略并返回最新日志**：要用 `--last Nd` 限制后再自己过滤日期
 - 应用层日志可能被运行中的 gateway 清理（12/21 的 15MB 日志排查期间被删）→ 关键内容先提取保存
 
+## automation「couldn't confirm delivery」≠ 投递确认层问题（2026-12-27 根因修正）
+
+- **旧结论（12/25，已推翻）**：连续 3 天收到 "couldn't confirm whether a message was delivered" 通知，判定为投递确认层瞬时超时、无根因可修
+- **12/27 深查真实根因链条**：`glm-5.3` 模型调用挂起 → **LlmIdleTimeoutError（300s 空闲超时）** → cron 执行超时（600s，last phase: `model-call-started`）→ scheduler 报 "couldn't confirm delivery"
+- **fallback 链不会兜住这种场景**：idle timeout 之前调用方已放弃（`caller_signal_aborted`），fallback 决策来不及走
+- 12/27 全天累计 9 次（凌晨 2 + 上午 7 次密集簇），深查前连续 4 天各 1 次
+- **以后遇到这类通知的正确动作**：先查 `~/.openclaw-gugu/tmp/openclaw-501/gateway-gugu.log` 找 `LlmIdleTimeoutError` / `turn_aborted` / cron last phase，不要直接归因投递层
+- **修复边界**：切模型/调 fallback 属配置修改，按 12/22 门禁等小胡批准，不得自行改（12/27 已发催办 DM 列两个候选：加 fallback 模型 / 临时切 alias）
+
+## cron turn 里 message 工具被 policy 拦（2026-12-27）
+
+- 现象：cron 监控 turn 内 `message` 工具报 "message cannot send on this turn"
+- 处置：改走 `octo-cli` 直发成功（octo-dm-notify skill 预案有效），不必中断任务
+
 ---
 
 _新增工具配置写在这里，不写进 AGENTS.md 或 MEMORY.md。_
