@@ -1,0 +1,18 @@
+[gugu/sessions/gugu/99f7850d-12f4-424d-9437-42b056c9d012#L9] Assistant: 我先读取今日 memory 日记文件。
+[gugu/sessions/gugu/99f7850d-12f4-424d-9437-42b056c9d012#L12] Assistant: 今日日记不存在。按流程跳到 overview.md 同步检查，顺手确认状态。
+[gugu/sessions/gugu/99f7850d-12f4-424d-9437-42b056c9d012#L15] Assistant: 今日日记不存在。为避免遗漏，顺手检查最近几天的日记是否都已被提炼过（昨日 12/29 的可能在昨晚已处理）。
+[gugu/sessions/gugu/99f7850d-12f4-424d-9437-42b056c9d012#L21] Assistant: 昨日日记已在 02:50 处理过提炼。重点核实一件事：12/29 22:00 兜底说"仓库公开性升级为实测确认公开"已同步 overview.md，验证一下是否真的同步了。
+[gugu/sessions/gugu/99f7850d-12f4-424d-9437-42b056c9d012#L24] Assistant: header 行（第5行）还停在 12/29 11:00 汇报，未包含 12/29 22:00 的「公开性实测确认」升级（583 行 TODO 已同步）。再检查 10:58 那批内容（redid/CBP 采购/crutch 交接）在 overview 里是否落了。
+[gugu/sessions/gugu/99f7850d-12f4-424d-9437-42b056c9d012#L27] Assistant: 小红书和 CBP 的项目文件已落 12/29 内容，但 overview.md 的对应项目条目没同步。先读 12/28 日报落盘节，确认这批内容的完整清单。
+[gugu/sessions/gugu/99f7850d-12f4-424d-9437-42b056c9d012#L33] Assistant: 12/28 日报详版的完整内容已确认。现在定位 overview.md 里小红书、CBP 两个项目条目的现状，以及是否有预算/交接相关条目。
+[gugu/sessions/gugu/99f7850d-12f4-424d-9437-42b056c9d012#L36] Assistant: overview 的 11:00 汇报只同步了 Octo 智能总结那条线，10:58「昨日概况」详版里的内容（小红书 redid 回传口径、CBP 2027 收费、SIVT 审批流交接、2027 预算填报、crutch 交接）没进 overview 条目。读这两个条目现状，补同步。
+[gugu/sessions/gugu/99f7850d-12f4-424d-9437-42b056c9d012#L42] Assistant: 小红书和 CBP 的项目文件已落，但 overview 条目没同步。另外详版里还有几条可能值得提炼的内容，先检查是否已有落点（M+ 495003 字段口径、SIVT 审批流交接）。
+[gugu/sessions/gugu/99f7850d-12f4-424d-9437-42b056c9d012#L45] Assistant: 小红书条目缺 12/28 redid 口径节、CBP 缺采购信息、SIVT 审批流交接与预算归属无落点。先看 MEMORY.md 和字段定义文档的结构，决定提炼落点。
+[gugu/sessions/gugu/99f7850d-12f4-424d-9437-42b056c9d012#L57] Assistant: 现在看 overview 待确认 TODO 区的格式，准备补条目。
+[gugu/sessions/gugu/99f7850d-12f4-424d-9437-42b056c9d012#L60] Assistant: 落点已明确。现在看 MEMORY.md 团队组织架构节，确认预算职责事实放哪里。
+[gugu/sessions/gugu/99f7850d-12f4-424d-9437-42b056c9d012#L63] Assistant: 落点齐了，开始执行编辑。先更新 overview.md：header、小红书条目、CBP 条目、TODO 区。
+[gugu/sessions/gugu/99f7850d-12f4-424d-9437-42b056c9d012#L75] Assistant: overview 补齐了。接着把 SIVT 审批流审核标准提炼进 knowledge/adm-ivt-rules.md，ADM 预算职责写入 MEMORY.md。
+[gugu/sessions/gugu/99f7850d-12f4-424d-9437-42b056c9d012#L84] Assistant: 现在把本次提炼记录追加到 12-29 日记文件末尾（内容来源文件）。
+[gugu/sessions/gugu/99f7850d-12f4-424d-9437-42b056c9d012#L87] Assistant: 最后验证所有改动落盘正确。
+[gugu/sessions/gugu/99f7850d-12f4-424d-9437-42b056c9d012#L90] Assistant: 全部改动验证通过。记录执行结果。
+[gugu/sessions/gugu/99f7850d-12f4-424d-9437-42b056c9d012#L94] Assistant: 每日 memory 提炼完成（12/30 02:50）： **今日日记不存在**，昨日（12/29）日记已在昨天凌晨处理过提炼。本次执行的是补漏——发现 12/29 10:58「昨日概况」详版（12/28 内容）进了项目文件但漏了 overview 条目同步： - **overview.md**：小红书 #28 补 12/28 麦当劳 redid/DID 回传口径节（品牌与小红书白名单、回传率 99%+、可回流 DMP、未交付 TA/reach）；CBP #11 状态补新任负责人拟 2027 起收费；TODO 区新增两条（SIVT 
