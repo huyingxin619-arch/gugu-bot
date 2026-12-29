@@ -580,7 +580,7 @@
 - [ ] 运维：gateway 防复发 4 条建议待小胡定夺（自动登录或 LaunchDaemon、升级当晚 doctor、多实例版本对齐、crash-loop breaker 外部通知）
 - [ ] 运维：memory sync failed（embedding provider local 不可用，llama.cpp 需重配）待处理
 - [x] 运维：glm-5.3 下线处置——12/29 09:21 自主收尾：3 个钉旧模型的 cron（backup/11点汇报/周五周报）已改 glm-5.3-flash + distill --clear-model，回读验证通过（主模型 12/28 已切）；待小胡知情即可
-- [ ] 安全：okr-cowriter CAS token 曾随 .openclaw/tmp 提交并推上 origin/main（5dc185b），token 存在于远端历史；本地已 git rm --cached + .gitignore（c53c8cb）——待小胡拍板是否 reauth/换 token + 清远端历史；remote 疑似公开仓库待确认（12/29）
+- [ ] 安全：okr-cowriter CAS token 曾随 .openclaw/tmp 提交并推上 origin/main（5dc185b），token 存在于远端历史；本地已 git rm --cached + .gitignore（c53c8cb）——待小胡拍板：①reauth/换 token（CAS 令牌已明文暴露）②清远端历史③仓库改 private——公开性已实测确认（12/29 15:56 DM 匿名 curl 可读仓库页+raw 历史 token 文件均 HTTP 200），改 private 需小胡在 GitHub UI 操作（本地 deploy key 无设置权限）；改私有后历史 raw 不可读，但已泄露 token 仍需作废（12/29）
 - [ ] 1月OKR：O3600+KR9140 芒果放量/KR9141 欢网对接/KR9142 创维对接 12/28 已建（w40/30/30）；是否加第二个 O（AI适配/三九）待小胡定
 - [ ] KA像素验收：验收材料 12.31 前发出、客户 1.8 前确认（12/28 日报，年底回款支撑）
 - [ ] ADM-312 空 TA：剩 84 条存量修复方案待评估（前端已拦截新建，张鑫跟进）
