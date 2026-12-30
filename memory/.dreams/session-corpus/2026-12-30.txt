@@ -16,3 +16,17 @@
 [gugu/sessions/gugu/99f7850d-12f4-424d-9437-42b056c9d012#L87] Assistant: 最后验证所有改动落盘正确。
 [gugu/sessions/gugu/99f7850d-12f4-424d-9437-42b056c9d012#L90] Assistant: 全部改动验证通过。记录执行结果。
 [gugu/sessions/gugu/99f7850d-12f4-424d-9437-42b056c9d012#L94] Assistant: 每日 memory 提炼完成（12/30 02:50）： **今日日记不存在**，昨日（12/29）日记已在昨天凌晨处理过提炼。本次执行的是补漏——发现 12/29 10:58「昨日概况」详版（12/28 内容）进了项目文件但漏了 overview 条目同步： - **overview.md**：小红书 #28 补 12/28 麦当劳 redid/DID 回传口径节（品牌与小红书白名单、回传率 99%+、可回流 DMP、未交付 TA/reach）；CBP #11 状态补新任负责人拟 2027 起收费；TODO 区新增两条（SIVT 
+[gugu/sessions/gugu/0087d4ee-9c90-4b43-9769-5a34f3bdefa7#L16] Assistant: 小胡，今天收工前简单总结一下？做了什么、有什么进展、有没有卡住的事情，直接在这聊就行，我帮你记录和追踪。 另外明天有个节点：KA 像素验收材料要发出（客户 1/8 前确认），今天要是能顺手推进一点更好。
+[gugu/sessions/gugu/30a6cb5d-71d7-4096-9c15-14cc4f716771#L9] Assistant: 每日11点项目汇报开始，先读 pending 清单、overview 和近两天 memory。
+[gugu/sessions/gugu/30a6cb5d-71d7-4096-9c15-14cc4f716771#L15] Assistant: overview 太长被截断了，继续读剩余部分。
+[gugu/sessions/gugu/30a6cb5d-71d7-4096-9c15-14cc4f716771#L18] Assistant: 继续读 overview 剩余部分。
+[gugu/sessions/gugu/30a6cb5d-71d7-4096-9c15-14cc4f716771#L27] Assistant: overview 读完了。今天的日记不存在，昨天日记已在之前 distill/汇报里同步过，但昨日有两件大事（CAS token 泄露实测公开、12/28 日报）需核对 overview 是否已同步——已确认 TODO 区都有。现在检查昨天日记是否还有未同步进 overview 的新进展。
+[gugu/sessions/gugu/30a6cb5d-71d7-4096-9c15-14cc4f716771#L33] Assistant: 近两天 memory 已核对：今天日记不存在（今晨无新业务输入），昨日内容已全部同步进 overview（02:50 distill 完成，git 最新提交确认）。无需更新 overview，落盘今日日记后出汇报。
+[gugu/sessions/gugu/30a6cb5d-71d7-4096-9c15-14cc4f716771#L36] Assistant: 📋 **12/30（周三）11:00 项目汇报** **等你在确认的事项**（pending-confirmations 清单为空，无到期/超期 open 项；以下是 overview 积压）： 1. 🔴 最紧·安全：CAS token 已实测公开可读（远端历史匿名可取），待你拍板：作废换 token + 仓库改 private（GitHub UI 只能你操作） 2. KA 像素验收：材料 **明天 12/31** 前发出、客户 1/8 前确认（年底回款支撑） 3. 1月OKR：三个 KR 已建仓，是否加第二个 O（AI适配/三
+[gugu/sessions/gugu/30a6cb5d-71d7-4096-9c15-14cc4f716771#L36] Assistant: 等联调｜Prebid MAC 暂停｜芒果像素配合度低 - ⏸ 挂起：CBP（新负责人拟 2027 收费，与我方关联度低）、OTT 实验室（等场地）、IVT Multi（v5.3 推进上线中） **待收取文档清单**：全部收齐，无待收。 **系统侧**：gateway 平稳，cron 链路正常，无异常。 今日提醒就一句：**token 的事建议今天处理掉**，明天还有 KA 像素验收材料要发。
+[gugu/sessions/gugu/8e902457-fb51-4027-a9d8-b30953d7043d#L9] Assistant: 18:45 收工提醒触发，先检查今天 memory 是否已有日报落盘、当天有没有实质交互。
+[gugu/sessions/gugu/8e902457-fb51-4027-a9d8-b30953d7043d#L12] Assistant: 今天 `2026-12-30.md` 里只有 11:00 cron 自己的汇报记录，没有日报落盘，也没有跟小胡的实质交互——按铁律发简洁提醒话术，附上明天 KA 像素验收材料这个节点。先简单落盘本次触发记录。
+[gugu/sessions/gugu/8e902457-fb51-4027-a9d8-b30953d7043d#L15] Assistant: 小胡，今天收工前简单总结一下？做了什么、有什么进展、有没有卡住的事情，直接在这聊就行，我帮你记录和追踪。 另外明天有个节点：KA 像素验收材料要发出（客户 1/8 前确认），今天要是能顺手推进一点更好。
+[gugu/sessions/gugu/ec3edc42-f5bd-453e-a9f6-57e22381cbbf#L23] User: [Octo group:5a690179f2804c268952436d6954000f +25h Wed 2026-12-30 17:00:05 GMT+8] ⏰ 提醒：PG 客户双周会 17:00 开始（每两周周三）。 记得打开 Octic 录音设备。会议结束后按 SOP 流程处理：转写 → 总结 → 发到本群 → 给古古加权限 → @古古 消化。
+[gugu/sessions/gugu/ec3edc42-f5bd-453e-a9f6-57e22381cbbf#L25] Assistant: 收到，PG 客户双周会 17:00 开始。等会后转写和总结发群、加好权限 @我，我来消化落盘。🐦
+[gugu/sessions/gugu/fabe9dc0-4b58-44d0-a912-412373085670#L169] Assistant: ✅ 备份完成。本次变更（56c12e4，7 个文件，+94/-3）： - **knowledge/adm-ivt-rules.md** — 新增「SIVT 机构权限审批流（12/28 交接版）」：审批节点小胡→王心宇，三项审核判断标准 + 例外路径 - **MEMORY.md** — 新增「预算填报职责」：ADM 预算由小胡统一填写（吴济交接群确认）、华通人归属未定论等 - **memory/2026-12-29.md + projects/overview.md** — 12/28 下午业务内容回写与头部同步 - dreaming
