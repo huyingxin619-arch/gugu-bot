@@ -1,0 +1,16 @@
+[gugu/sessions/gugu/9331fa43-750a-448b-b072-47622c0dc7fd#L9] Assistant: 先读取今日的 memory 日记文件（2027-01-01）。
+[gugu/sessions/gugu/9331fa43-750a-448b-b072-47622c0dc7fd#L12] Assistant: 今日文件不存在。凌晨2:50刚跨年，检查一下12/31的日记是否已处理。
+[gugu/sessions/gugu/9331fa43-750a-448b-b072-47622c0dc7fd#L18] Assistant: 今日（2027-01-01）日记不存在。但发现 12/31 02:50 的运行没有留下记录，12/30 和 12/31 两天的日记都可能漏提炼。先读 12/30 的日记确认。
+[gugu/sessions/gugu/9331fa43-750a-448b-b072-47622c0dc7fd#L21] Assistant: 12/30 的日记当时已声明无需更新（12/29 内容已同步）。现在检查 12/31 日记是否漏提炼，以及 overview.md 状态。
+[gugu/sessions/gugu/9331fa43-750a-448b-b072-47622c0dc7fd#L25] Assistant: 继续读 overview.md 的剩余部分（TODO 区和推进中项目区）。
+[gugu/sessions/gugu/9331fa43-750a-448b-b072-47622c0dc7fd#L28] Assistant: 继续读 overview.md 剩余部分。
+[gugu/sessions/gugu/9331fa43-750a-448b-b072-47622c0dc7fd#L31] Assistant: 继续读完 overview.md 的尾部。
+[gugu/sessions/gugu/9331fa43-750a-448b-b072-47622c0dc7fd#L34] Assistant: 路径打错了，重试。
+[gugu/sessions/gugu/9331fa43-750a-448b-b072-47622c0dc7fd#L37] Assistant: 检查 overview.md 是否还有尾部内容。
+[gugu/sessions/gugu/9331fa43-750a-448b-b072-47622c0dc7fd#L40] Assistant: overview 读完了。现在核对 12/31 日记内容是否有漏提炼，并查看相关文件结构（MEMORY.md 索引、git log）。
+[gugu/sessions/gugu/9331fa43-750a-448b-b072-47622c0dc7fd#L43] Assistant: 12/30 的日记在当天 02:50 的运行里已声明无需更新（12/29 内容已同步），且其内容本身是 cron 操作记录，无可提炼项。真正漏掉的是 **12/31 的日记**——12/31 凌晨那次 distill 没留下任何记录，而 12/31 日记里有两条实质内容（云主机迁移方案、KA 像素轻提醒+节点）从未提炼。现在补漏提炼到 overview.md。
+[gugu/sessions/gugu/9331fa43-750a-448b-b072-47622c0dc7fd#L46] Assistant: 现在把本次补漏提炼记录追加到 12/31 的日记末尾。
+[gugu/sessions/gugu/9331fa43-750a-448b-b072-47622c0dc7fd#L49] Assistant: 验证 overview.md 的改动，然后提交 git。
+[gugu/sessions/gugu/9331fa43-750a-448b-b072-47622c0dc7fd#L52] Assistant: 改动验证无误，最后提交 git 备份。
+[gugu/sessions/gugu/9331fa43-750a-448b-b072-47622c0dc7fd#L55] Assistant: 全部完成，记录任务结果。
+[gugu/sessions/gugu/9331fa43-750a-448b-b072-47622c0dc7fd#L59] Assistant: 每日 memory 提炼任务完成（2027-01-01 02:50 跨年运行）： - 今日（1/1）日记不存在（凌晨尚无业务输入），无需提炼 - 补漏发现：12/31 凌晨 distill 未留运行记录，12/31 日记的实质内容漏提炼——本次已补： 1. **云主机迁移待办** → overview.md TODO 区（球在小胡：等 SSH 目标/系统版本/规格后写命令清单；前置=仓库改 private + 挑空窗停机；技术细节留日记，实际执行时再提炼为 SOP） 2. **KA 像素验收 TODO 更新** → 12/31 材料
