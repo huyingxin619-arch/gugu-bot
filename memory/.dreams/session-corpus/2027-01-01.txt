@@ -14,3 +14,28 @@
 [gugu/sessions/gugu/9331fa43-750a-448b-b072-47622c0dc7fd#L52] Assistant: 改动验证无误，最后提交 git 备份。
 [gugu/sessions/gugu/9331fa43-750a-448b-b072-47622c0dc7fd#L55] Assistant: 全部完成，记录任务结果。
 [gugu/sessions/gugu/9331fa43-750a-448b-b072-47622c0dc7fd#L59] Assistant: 每日 memory 提炼任务完成（2027-01-01 02:50 跨年运行）： - 今日（1/1）日记不存在（凌晨尚无业务输入），无需提炼 - 补漏发现：12/31 凌晨 distill 未留运行记录，12/31 日记的实质内容漏提炼——本次已补： 1. **云主机迁移待办** → overview.md TODO 区（球在小胡：等 SSH 目标/系统版本/规格后写命令清单；前置=仓库改 private + 挑空窗停机；技术细节留日记，实际执行时再提炼为 SOP） 2. **KA 像素验收 TODO 更新** → 12/31 材料
+[gugu/sessions/gugu/6d518cd8-1baf-472d-a1a3-c2280748b78c#L9] Assistant: 18:45 日报提醒 cron 触发。按铁律先检查今天的 memory 是否已有日报落盘、当天有没有实质交互——今天是元旦，还要先判断该不该发。
+[gugu/sessions/gugu/6d518cd8-1baf-472d-a1a3-c2280748b78c#L12] Assistant: 今天 memory 无日报落盘，且全天只有我这边 cron 的动作（11:00 汇报、16:00 周报前置 DM），没有小胡的实质交互——今天是元旦假期。发提醒前先确认 16:00 那条 DM 之后有没有小胡的回复，别漏了新消息。
+[gugu/sessions/gugu/6d518cd8-1baf-472d-a1a3-c2280748b78c#L16] Assistant: tool_describe 不在目录里，先用 tool_search 查这两个工具。
+[gugu/sessions/gugu/6d518cd8-1baf-472d-a1a3-c2280748b78c#L19] Assistant: 找到了。先看其他 session 今天有没有小胡的动静。
+[gugu/sessions/gugu/6d518cd8-1baf-472d-a1a3-c2280748b78c#L23] Assistant: 主 session 在 16:19 有一次更新，需要确认是不是小胡发过话，避免漏掉新消息。查一下 main session 的最近历史。
+[gugu/sessions/gugu/6d518cd8-1baf-472d-a1a3-c2280748b78c#L30] Assistant: 主 session 16:19 的动静是自动巡检的压缩记录，不像小胡发的。再确认 Octo DM session 里 16:02 发出去的周报询问之后，小胡有没有回复。
+[gugu/sessions/gugu/6d518cd8-1baf-472d-a1a3-c2280748b78c#L34] Assistant: 确认完毕：今天全天小胡无任何实质交互——最后一条来自小胡的消息还是昨天 17:25 的「这个已经搞定了」，今天 11:00 汇报和 16:02 周报拍板 DM 发出后都没有回复。结合三点（元旦法定假日非工作日、今日无日报落盘也无实质内容可总结、今天已经发过两条 DM），18:45 的模板提醒在这个前提下属于机械打扰，按铁律精神跳过不发。把这个判断落盘并提交，然后静默收尾。
+[gugu/sessions/gugu/972bc65a-07fa-44da-a467-4f3a93c4acc1#L9] Assistant: 周报前置检查开始：先算本周区间（2026-12-28 周一 → 2027-01-01 周五），逐个检查这5天的 memory 文件。
+[gugu/sessions/gugu/972bc65a-07fa-44da-a467-4f3a93c4acc1#L14] Assistant: 5天的文件都存在且都超过500字节。现在逐个读内容，确认是实质落盘而非空壳/纯运维记录，同时读周报技能流程。
+[gugu/sessions/gugu/972bc65a-07fa-44da-a467-4f3a93c4acc1#L19] Assistant: 12/28、12/29 都有实质内容；12/30 偏薄（只有 cron 记录，1025B）。继续读 12/31 和今天 01/01 的文件。
+[gugu/sessions/gugu/972bc65a-07fa-44da-a467-4f3a93c4acc1#L23] Assistant: 本周实质内容集中在 12/28、12/29、12/31 三天；12/30 只有 cron 记录，01/01（元旦，今天还没过完）也只有汇报 cron。按流程这属于「缺天」。先核验最近私信避免重复发送，同时把检查结果落盘到今天的 memory。
+[gugu/sessions/gugu/972bc65a-07fa-44da-a467-4f3a93c4acc1#L27] Assistant: 最近 DM 都是我自己发的消息，没有重复，可以发。写正文并通过 octo-cli 直发小胡。
+[gugu/sessions/gugu/972bc65a-07fa-44da-a467-4f3a93c4acc1#L30] Assistant: DM 发送成功（message_id 2138908609025576960），把发送结果补进今天 memory。
+[gugu/sessions/gugu/972bc65a-07fa-44da-a467-4f3a93c4acc1#L33] Assistant: 发送成功，结果已落盘。记录本次 cron 执行结果。
+[gugu/sessions/gugu/972bc65a-07fa-44da-a467-4f3a93c4acc1#L37] Assistant: 📋 周报前置检查（本周 12/28–1/1） 5天 memory 文件齐全、均 >500B，但实质内容集中在三天，12/30 缺实质内容： - ✅ 12/28（一）：12月 OKR 双写（KR 80/95 + O权重 50/50）、1月 OKR 建好、12/21-28 周报核对+补录 - ✅ 12/29（二）：CAS token 泄露实测确认公开、12/28 日报两份落盘、glm-5.3 下线收尾 - ❌ 12/30（三）：全天无业务输入，只有 cron 运行记录 - ✅ 12/31（四）：云主机迁移方案给出、KA像素验收 17:
+[gugu/sessions/gugu/e5f6e2e2-ce6f-4845-ba3c-26948e2a36f1#L9] Assistant: 执行每日11点项目进展汇报：先读 pending 清单，再读 overview 和最近 memory。
+[gugu/sessions/gugu/e5f6e2e2-ce6f-4845-ba3c-26948e2a36f1#L13] Assistant: overview 较长被截断，继续读余下部分，同时读今天和昨天的 memory 日记。
+[gugu/sessions/gugu/e5f6e2e2-ce6f-4845-ba3c-26948e2a36f1#L18] Assistant: overview 还有后半部分，继续读完。
+[gugu/sessions/gugu/e5f6e2e2-ce6f-4845-ba3c-26948e2a36f1#L21] Assistant: 继续读完 overview 最后一段。
+[gugu/sessions/gugu/e5f6e2e2-ce6f-4845-ba3c-26948e2a36f1#L24] Assistant: 读完最后一段。
+[gugu/sessions/gugu/e5f6e2e2-ce6f-4845-ba3c-26948e2a36f1#L27] Assistant: 12/31 的两条实质内容（云主机迁移、KA像素验收）已在凌晨 distill 同步进 overview（最后更新 2027-01-01），无过期内容需要修；12/31 下午后也没有新业务输入。按习惯先落今天日记，再发汇报。
+[gugu/sessions/gugu/e5f6e2e2-ce6f-4845-ba3c-26948e2a36f1#L30] Assistant: 🦋 **每日项目进展 · 1/1 元旦**（假期不催，有事说事） **⏳ 在等你确认** - pending 清单空，无到期/超期事项 - 唯一硬节点：**KA像素验收材料**——昨天轻提醒过"已发可忽略"，但发出确认一直没落盘；客户 **1/8 前确认**（年底回款）。假期不动，1/8 前闭环即可 **🟡 推进中**（无状态变化，只列带球的） - **云主机迁移**：等你给 SSH 目标/系统/规格，我就写命令清单；前置两件事——GitHub 上把仓库改 private（顺带堵 CAS token）+ 挑空窗停机 - AI适配
+[gugu/sessions/gugu/e9eabde6-d15e-4829-8698-4a15858bccbe#L1657] Assistant: 🦋 **每日项目进展 · 1/1 元旦**（假期不催，有事说事） **⏳ 在等你确认** - pending 清单空，无到期/超期事项 - 唯一硬节点：**KA像素验收材料**——昨天轻提醒过"已发可忽略"，但发出确认一直没落盘；客户 **1/8 前确认**（年底回款）。假期不动，1/8 前闭环即可 **🟡 推进中**（无状态变化，只列带球的） - **云主机迁移**：等你给 SSH 目标/系统/规格，我就写命令清单；前置两件事——GitHub 上把仓库改 private（顺带堵 CAS token）+ 挑空窗停机 - AI适配
+[gugu/sessions/gugu/e9eabde6-d15e-4829-8698-4a15858bccbe#L1658] Assistant: 📋 周报前置检查（本周 12/28–1/1） 5天 memory 文件齐全、均 >500B，但实质内容集中在三天，12/30 缺实质内容： - ✅ 12/28（一）：12月 OKR 双写（KR 80/95 + O权重 50/50）、1月 OKR 建好、12/21-28 周报核对+补录 - ✅ 12/29（二）：CAS token 泄露实测确认公开、12/28 日报两份落盘、glm-5.3 下线收尾 - ❌ 12/30（三）：全天无业务输入，只有 cron 运行记录 - ✅ 12/31（四）：云主机迁移方案给出、KA像素验收 17:
+[gugu/sessions/gugu/fabe9dc0-4b58-44d0-a912-412373085670#L189] Assistant: ✅ 备份完成。本次变更（479a4e3，4 个文件，+56）：均为 OpenClaw dreaming 自动产物（语料 3 份），无人工内容变更。 已推送至 GitHub。12/31 白天已有三个独立 commit 先行推送（云主机迁移待办 + 小胡确认已搞定 + distill 补漏），已在远端。提交后 dreaming 进程又落了一个新文件，留给下一轮收纳。新年快乐 🎉
